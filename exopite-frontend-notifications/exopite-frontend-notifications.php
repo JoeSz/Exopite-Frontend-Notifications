@@ -16,13 +16,14 @@
  * Plugin Name:       Exopite Frontend Notifications
  * Plugin URI:        https://www.joeszalai.org/exopite/frontend-notifications
  * Description:       Display frontend notifications thru hooks with lobibox (PHP & AJAX).
- * Version:           20191122
+ * Version:           20261210
  * Author:            Joe Szalai
  * Author URI:        https://www.joeszalai.org
  * License:           GPL-3.0+
  * License URI:       http://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain:       exopite-frontend-notifications
  * Domain Path:       /languages
+ * Update URI:        https://github.com/JoeSz/Exopite-Frontend-Notifications
  */
 
 // If this file is called directly, abort.
@@ -47,60 +48,27 @@ if ( ! defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'EXOPITE_FRONTEND_NOTIFICATIONS_VERSION', '20191123' );
+define( 'EXOPITE_FRONTEND_NOTIFICATIONS_VERSION', '20261210' );
 define( 'EXOPITE_FRONTEND_NOTIFICATIONS_PLUGIN_NAME', 'exopite-frontend-notifications' );
 define( 'EXOPITE_FRONTEND_NOTIFICATIONS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EXOPITE_FRONTEND_NOTIFICATIONS_BASENAME', plugin_basename( __FILE__ ) );
 
 /**
- * Update
+ * Updates from the GitHub releases (admin screens and the background auto-update).
+ *
+ * On by default. Switch it off in wp-config.php with
+ * define( 'EXOPITE_FRONTEND_NOTIFICATIONS_UPDATE_CHECKER', false );
  */
-if ( is_admin() ) {
-
-    /**
-     * A custom update checker for WordPress plugins.
-     *
-     * Useful if you don't want to host your project
-     * in the official WP repository, but would still like it to support automatic updates.
-     * Despite the name, it also works with themes.
-     *
-     * @link http://w-shadow.com/blog/2011/06/02/automatic-updates-for-commercial-themes/
-     * @link https://github.com/YahnisElsts/plugin-update-checker
-     * @link https://github.com/YahnisElsts/wp-update-server
-     */
-    if( ! class_exists( 'Puc_v4_Factory' ) ) {
-
-        require_once join( DIRECTORY_SEPARATOR, array( EXOPITE_FRONTEND_NOTIFICATIONS_PATH, 'vendor', 'plugin-update-checker', 'plugin-update-checker.php' ) );
-
-    }
-
-    $MyUpdateChecker = Puc_v4_Factory::buildUpdateChecker(
-        'https://update.joeszalai.org/?action=get_metadata&slug=' . EXOPITE_FRONTEND_NOTIFICATIONS_PLUGIN_NAME, //Metadata URL.
-        __FILE__, //Full path to the main plugin file.
-        EXOPITE_FRONTEND_NOTIFICATIONS_PLUGIN_NAME //Plugin slug. Usually it's the same as the name of the directory.
+if ( ( is_admin() || ( defined( 'DOING_CRON' ) && DOING_CRON ) ) && ( ! defined( 'EXOPITE_FRONTEND_NOTIFICATIONS_UPDATE_CHECKER' ) || EXOPITE_FRONTEND_NOTIFICATIONS_UPDATE_CHECKER ) ) {
+    require_once EXOPITE_FRONTEND_NOTIFICATIONS_PATH . 'includes/class-exopite-frontend-notifications-github-updater.php';
+    $exopite_frontend_notifications_updater = new Exopite_Frontend_Notifications_GitHub_Updater(
+        __FILE__,
+        EXOPITE_FRONTEND_NOTIFICATIONS_VERSION,
+        'JoeSz/Exopite-Frontend-Notifications',
+        'exopite-frontend-notifications.zip'
     );
-
-    /**
-     * Add plugin upgrade notification
-     * https://andidittrich.de/2015/05/howto-upgrade-notice-for-wordpress-plugins.html
-     *
-     * This version add an extra <p> after the notice.
-     * I want that to remove later.
-     */
-    add_action('in_plugin_update_message-' . EXOPITE_FRONTEND_NOTIFICATIONS_PLUGIN_NAME . '/' . EXOPITE_FRONTEND_NOTIFICATIONS_PLUGIN_NAME . '.php', 'show_upgrade_notification_exopite_frontend_notifications', 10, 2);
-    function show_upgrade_notification_exopite_frontend_notifications( $current_plugin_metadata, $new_plugin_metadata ){
-       // check "upgrade_notice"
-       if (isset( $new_plugin_metadata->upgrade_notice ) && strlen( trim( $new_plugin_metadata->upgrade_notice ) )  > 0 ) {
-
-            echo '<span style="background-color:#d54e21;padding:6px;color:#f9f9f9;margin-top:10px;display:block;"><strong>' . esc_html( 'Upgrade Notice', 'exopite-frontend-notifications' ) . ':</strong><br>';
-            echo esc_html( $new_plugin_metadata->upgrade_notice );
-            echo '</span>';
-
-       }
-    }
-
+    $exopite_frontend_notifications_updater->register();
 }
-// End Update
 
 /**
  * The core plugin class that is used to define internationalization,

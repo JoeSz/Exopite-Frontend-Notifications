@@ -3,7 +3,7 @@ Donate link: https://www.joeszalai.org
 Tags: comments, spam
 Requires at least: 4.8
 Tested up to: 5.3
-Stable tag: 4.8
+Stable tag: 20261210
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -107,11 +107,20 @@ add_action('wp_ajax_nopriv_my_ajax_callback_function', 'my_ajax_callback_functio
 1. Activate the plugin through the 'Plugins' menu in WordPress
 1. Use one of the hooks to display messages
 
+Updates: since 20261210 the plugin updates from its GitHub releases (https://github.com/JoeSz/Exopite-Frontend-Notifications/releases), checked at most every 48 hours. Install 20261210 by hand once (replace the plugin folder). Switch off: define( 'EXOPITE_FRONTEND_NOTIFICATIONS_UPDATE_CHECKER', false ); in wp-config.php.
+
+Private repository: the plugin needs a GitHub token (fine-grained, "Contents: Read-only", for its repository). Enter it with the pencil in the plugin's row on the plugin list or under Settings > Exopite Updates (one token per plugin, stored encrypted, never shown again, only sent to api.github.com), or in wp-config.php: define( 'EXOPITE_GITHUB_TOKENS', array( 'owner/repository' => '...' ) ); (wins over a saved token; the key may also be the plugin folder name), or one token for all: define( 'EXOPITE_GITHUB_TOKEN', '...' );. The plugin list shows the state in the plugin's row; if a token is missing or does not work (expired, wrong, no access), a notice is shown on the dashboard, the plugin list and the update page (it can be hidden for good, the plugin list row stays). The results of the last checks are also stored in the site option exopite_github_update_status (no tokens) for site monitors.
+
 == Screenshots ==
 
 1. Screenshot
 
 == Changelog ==
+
+= 20261210 =
+* NEW: updates from the GitHub releases (Plugins > Updates, checked at most every 48 hours), on by default; EXOPITE_FRONTEND_NOTIFICATIONS_UPDATE_CHECKER false switches it off. Install this version by hand once
+* NEW: GitHub token for private repositories (Settings > Exopite Updates, the pencil on the plugin list or wp-config.php), one token per plugin, stored encrypted; notice if a token is missing or does not work
+* REMOVED: Plugin Update Checker (vendor) and update.joeszalai.org, the upgrade notice from readme.txt
 
 = 20191123 =
 * Display messages only once per session. To disply it again, reload browser.

@@ -3,7 +3,7 @@
 Display WordPress frontend toast notifications thru hooks with lobibox (PHP & AJAX).
 
 - Author: Joe Szalai
-- Version: 20191123
+- Version: 20261210
 - Plugin URL: https://github.com/JoeSz/Exopite-Frontend-Notifications
 - Demo URL: https://www.joeszalai.org/exopite/frontend-notifications/
 - Author URL: https://www.joeszalai.org
@@ -116,6 +116,15 @@ INSTALLATION
 
 2. [x] Activate the plugin through the 'Plugins' menu in WordPress
 
+UPDATES
+-------
+
+Since 20261210 the plugin updates from its GitHub releases (https://github.com/JoeSz/Exopite-Frontend-Notifications/releases): it asks GitHub at most every 48 hours (if GitHub does not answer or the repository is private, again after 24 hours) and WordPress shows a new version under Plugins > Updates (auto-updates work too). Version 20261210 has to be installed by hand once (replace the plugin folder). To check at once: `wp transient delete exopite_frontend_notifications_github_release --network`. Switch the update check off in wp-config.php: `define( 'EXOPITE_FRONTEND_NOTIFICATIONS_UPDATE_CHECKER', false );`
+
+Private repository: the plugin needs a GitHub token (fine-grained, "Contents: Read-only", for its repository). Enter it with the pencil in the plugin's row on the plugin list or under Settings > Exopite Updates (one token per plugin, stored encrypted, never shown again, only sent to api.github.com), or in wp-config.php: `define( 'EXOPITE_GITHUB_TOKENS', array( 'owner/repository' => '...' ) );` (wins over a saved token; the key may also be the plugin folder name), or one token for all: `define( 'EXOPITE_GITHUB_TOKEN', '...' );`. The plugin list shows the state in the plugin's row; if a token is missing or does not work (expired, wrong, no access), a notice is shown on the dashboard, the plugin list and the update page (it can be hidden for good, the plugin list row stays). The results of the last checks are also stored in the site option `exopite_github_update_status` (no tokens) for site monitors.
+
+Publishing a new version (for the maintainer): raise the version in `exopite-frontend-notifications.php` (header and `EXOPITE_FRONTEND_NOTIFICATIONS_VERSION`) and in `README.txt`, commit and push, build the zip in the repository root with `git archive --format=zip -o exopite-frontend-notifications.zip HEAD exopite-frontend-notifications`, then create a GitHub release with the tag = the version (e.g. `20261210`) and attach `exopite-frontend-notifications.zip`. The release notes are shown as changelog in WordPress.
+
 REQUIREMENTS
 ------------
 
@@ -132,6 +141,11 @@ Browsers
 
 CHANGELOG
 ---------
+
+= 20261210 =
+* NEW: updates from the GitHub releases (Plugins > Updates, checked at most every 48 hours), on by default; EXOPITE_FRONTEND_NOTIFICATIONS_UPDATE_CHECKER false switches it off. Install this version by hand once
+* NEW: GitHub token for private repositories (Settings > Exopite Updates, the pencil on the plugin list or wp-config.php), one token per plugin, stored encrypted; notice if a token is missing or does not work
+* REMOVED: Plugin Update Checker (vendor) and update.joeszalai.org, the upgrade notice from readme.txt
 
 = 20191123 =
 * Display messages only once per session. To disply it again, reload browser.
