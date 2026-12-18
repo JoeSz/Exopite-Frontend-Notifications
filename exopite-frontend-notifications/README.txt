@@ -3,7 +3,7 @@ Donate link: https://www.joeszalai.org
 Tags: comments, spam
 Requires at least: 4.8
 Tested up to: 5.3
-Stable tag: 20261210
+Stable tag: 20261218
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -126,6 +126,9 @@ Creating the token on GitHub (needed only while the repository is private):
 1. Screenshot
 
 == Changelog ==
+
+= 20261218 =
+* Change: quieter GitHub token notice: one short line in the plugin row (details in the tooltip), the warning shows only on the plugin list and the update page
 
 = 20261210 =
 * NEW: updates from the GitHub releases (Plugins > Updates, checked at most every 48 hours), on by default; EXOPITE_FRONTEND_NOTIFICATIONS_UPDATE_CHECKER false switches it off. Install this version by hand once
